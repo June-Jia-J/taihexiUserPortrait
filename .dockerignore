@@ -1,0 +1,17 @@
+# v1 jiajing@163.com - exclude from Docker build context
+node_modules
+__pycache__
+.venv
+venv
+.git
+.idea
+.vscode
+dist
+build
+*.pyc
+*.pyo
+*.db
+*.db-journal
+.env
+.env.local
+*.log

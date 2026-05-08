@@ -1,0 +1,22 @@
+# 泰合玺用户画像 | v1 jiajing@163.com
+services:
+  backend:
+    build: ./backend
+    container_name: taihexi-backend
+    ports:
+      - "8207:8000"
+    volumes:
+      - ./backend/data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/user_portrait.db
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_BASE=http://localhost:8207
+    container_name: taihexi-frontend
+    ports:
+      - "3859:80"
+    depends_on:
+      - backend

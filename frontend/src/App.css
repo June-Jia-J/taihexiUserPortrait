@@ -1,0 +1,185 @@
+/* 泰合玺用户画像 - 全局设计系统 | 现代官网级别 */
+:root {
+  --page-bg: linear-gradient(180deg, #f0f4f8 0%, #e8eef4 100%);
+  --card-bg: #ffffff;
+  --card-radius: 12px;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --header-bg: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #0d1b2a 100%);
+  --text-primary: #1a2332;
+  --text-secondary: #5c6b7a;
+  --border-light: rgba(0, 0, 0, 0.06);
+  --spacing-page: 24px;
+  --spacing-section: 32px;
+  --spacing-card: 20px;
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--page-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 页面主区域：语义化 + 最大宽度 + 响应式内边距 */
+.app-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-page);
+  padding-bottom: 48px;
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .app-content {
+    padding: 20px 16px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    padding: 16px 12px;
+    padding-bottom: 32px;
+  }
+}
+
+/* 页面标题：层次清晰 + 响应式字号 */
+.page-title {
+  margin: 0 0 var(--spacing-section) 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.375rem;
+    margin-bottom: 24px;
+  }
+}
+
+/* 卡片统一：圆角、阴影、hover 反馈 */
+.app-card {
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.app-card:hover {
+  box-shadow: var(--card-shadow-hover) !important;
+}
+
+/* 指标卡片（仪表盘）增强 */
+.stat-card {
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast) !important;
+  border: 1px solid var(--border-light) !important;
+  height: 100%;
+}
+
+.stat-card:hover {
+  box-shadow: var(--card-shadow-hover) !important;
+  transform: translateY(-2px);
+}
+
+/* 加载态居中 */
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  width: 100%;
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* 表格在卡片内时的圆角 + 移动端横向滚动 */
+.app-card .ant-table-wrapper {
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-card .ant-table {
+  border-radius: 0;
+}
+
+/* 图表容器：宽度自适应，防止溢出 */
+.chart-responsive {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chart-responsive > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 991px) {
+  .chart-responsive {
+    padding: 0 4px;
+  }
+}
+
+/* 导航菜单项 hover/active 更明显 */
+.app-header .ant-menu-horizontal > .ant-menu-item:hover,
+.app-header .ant-menu-horizontal > .ant-menu-item-selected {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.app-header .ant-menu-horizontal > .ant-menu-item-selected::after {
+  border-bottom-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-width: 2px !important;
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding-inline: 16px !important;
+  }
+  .app-header .ant-menu {
+    font-size: 13px;
+  }
+}
+
+/* 栅格与卡片在窄屏下避免被挤压 */
+@media (max-width: 576px) {
+  .ant-row {
+    margin-inline: -6px !important;
+  }
+  .ant-col {
+    padding-inline: 6px !important;
+  }
+  .stat-card .ant-statistic-title {
+    font-size: 12px;
+  }
+  .stat-card .ant-statistic-content {
+    font-size: 18px;
+  }
+}
